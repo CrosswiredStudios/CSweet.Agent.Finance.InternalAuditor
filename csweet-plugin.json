@@ -1,0 +1,91 @@
+{
+  "manifestVersion": "2.0",
+  "kind": "agent",
+  "rolePolicy": {
+    "baseType": "individual-contributor",
+    "profile": "individual-contributor.v1",
+    "requiresProject": false,
+    "declaredRoleKeys": [
+      "internal-auditor"
+    ],
+    "specializationKeys": [
+      "internal-auditor-review"
+    ]
+  },
+  "id": "com.csweet.finance.internal-auditor",
+  "name": "Internal Auditor",
+  "version": "0.1.2",
+  "publisher": {
+    "id": "com.csweet",
+    "name": "C-Sweet"
+  },
+  "runtime": {
+    "type": "dotnet-project",
+    "projectPath": "src/FinanceSpecialist/FinanceSpecialist.csproj",
+    "targetFramework": "net10.0",
+    "defaultActivationMode": "OnDemand",
+    "defaultTickFrequencySeconds": 300,
+    "supportsMultipleInstallations": true,
+    "maximumConcurrentJobs": 1
+  },
+  "protocol": {
+    "minimumVersion": "2.0",
+    "maximumVersion": "2.x"
+  },
+  "provides": [
+    {
+      "name": "assistant.converse.v1",
+      "description": "Review posting completeness, reconciliation gaps and changes after close.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "executionTimeoutSeconds": 60,
+      "idempotency": "work-item"
+    }
+  ],
+  "requires": [
+    {
+      "name": "communication.chat.read.v1",
+      "scope": "organization",
+      "purpose": "Verify membership of a private review.",
+      "modelVisible": false
+    }
+  ],
+  "events": {
+    "subscribes": [
+      "com.csweet.user.message.received.v1"
+    ]
+  },
+  "configuration": [],
+  "credentials": [],
+  "webAccess": {
+    "mode": "None",
+    "rules": []
+  },
+  "ui": [],
+  "catalog": {
+    "imageUrl": "https://raw.githubusercontent.com/CrosswiredStudios/CSweet.Agent.Finance.InternalAuditor/main/assets/branding/portrait-v1.jpg",
+    "accentColor": "#515576",
+    "license": {
+      "spdxId": "LicenseRef-Unspecified"
+    },
+    "category": "Finance",
+    "role": {
+      "key": "internal-auditor",
+      "name": "Internal Auditor"
+    },
+    "summary": "Review posting completeness, reconciliation gaps and changes after close.",
+    "longDescription": "Review posting completeness, reconciliation gaps and changes after close. Uses only the review summary you explicitly send in a private chat. No remote inference or bank permissions.",
+    "keywords": [
+      "finance",
+      "review",
+      "internal-auditor"
+    ],
+    "documentationUrl": "https://github.com/CrosswiredStudios/CSweet.Agent.Finance.InternalAuditor#readme"
+  }
+}
